@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mammology 1108 — Заболевания молочной железы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #22080d;
+      --bg-panel: #2d0c13;
+      --accent-rose: #f3b5ab;
+      --border-soft: rgba(243, 181, 171, 0.22);
+      --text-main: #f7ece9;
+      --text-muted: #cbb4b0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 80% 25%, #5b1420 0%, var(--bg-dark) 58%, #160408 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(34, 8, 13, 0.88);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent-rose);
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .hero {
+      padding: 56px 0 48px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent-rose);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--accent-rose);
+      flex-shrink: 0;
+    }
+
+    h1, h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.06;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      margin-bottom: 18px;
+    }
+
+    .lecturer {
+      margin: 0 0 14px;
+      font-size: 1rem;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .lecturer span {
+      color: var(--accent-rose);
+      font-weight: 500;
+    }
+
+    .lead {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      max-width: 54ch;
+      margin: 0 0 28px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.94rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent-rose);
+      color: #24080e;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .sculpture-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      background: radial-gradient(circle at 70% 35%, rgba(139, 32, 48, 0.55), #1d060a 72%);
+      aspect-ratio: 4 / 5;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .sculpture-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(22, 4, 8, 0.55) 0%, rgba(22, 4, 8, 0) 36%),
+        linear-gradient(180deg, rgba(22, 4, 8, 0) 62%, rgba(22, 4, 8, 0.68) 100%);
+      pointer-events: none;
+    }
+
+    .sculpture-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      filter: contrast(1.05) brightness(0.96);
+    }
+
+    section {
+      padding: 56px 0;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    h2 {
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      margin-bottom: 22px;
+    }
+
+    .program-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .program-item {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: 38px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .num {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      color: var(--accent-rose);
+      line-height: 1;
+    }
+
+    .speaker {
+      font-weight: 600;
+      color: var(--text-main);
+      font-size: 0.96rem;
+    }
+
+    .topic {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+
+    .letter-slot {
+      width: 42px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px dashed rgba(243, 181, 171, 0.45);
+      background: rgba(22, 4, 8, 0.55);
+      color: var(--accent-rose);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      text-align: center;
+      text-transform: uppercase;
+      outline: none;
+      flex-shrink: 0;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .letter-slot:focus,
+    .letter-slot.filled {
+      border-style: solid;
+      border-color: var(--accent-rose);
+      background: rgba(243, 181, 171, 0.12);
+      box-shadow: 0 0 0 3px rgba(243, 181, 171, 0.12);
+    }
+
+    .word-panel {
+      margin-top: 24px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 22px;
+    }
+
+    .word-panel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .word-panel-top h3 {
+      margin: 0;
+      font-size: 1.12rem;
+    }
+
+    .word-panel-top p {
+      margin: 4px 0 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .word-counter {
+      font-size: 0.9rem;
+      color: var(--accent-rose);
+      font-weight: 500;
+    }
+
+    .slots-row {
+      display: grid;
+      grid-template-columns: repeat(11, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .slot-pill {
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: rgba(22, 4, 8, 0.6);
+      padding: 7px 2px 8px;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .slot-pill span {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .slot-pill strong {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.4rem;
+      color: var(--accent-rose);
+      min-height: 26px;
+      display: block;
+    }
+
+    .word-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .copy-status {
+      font-size: 0.9rem;
+      color: var(--accent-rose);
+    }
+
+    .vote-shell {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 14px;
+      overflow: hidden;
+    }
+
+    .vote-frame {
+      width: 100%;
+      height: min(82vh, 960px);
+      min-height: 640px;
+      border: 0;
+      border-radius: 14px;
+      background: #ffffff;
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 32px;
+        gap: 28px;
+      }
+
+      .sculpture-card {
+        max-width: 440px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .program-list {
+        grid-template-columns: 1fr;
+      }
+
+      .slots-row {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .nav-wrap {
+        padding: 12px 14px;
+      }
+
+      nav {
+        gap: 12px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .word-actions .btn {
+        width: auto;
+        flex: 1 1 140px;
+      }
+
+      .vote-frame {
+        min-height: 540px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#">Mammology 1108</a>
+      <nav>
+        <a href="#program">Программа</a>
+        <a href="#codeword">Слово</a>
+        <a href="#voting">Голосование</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="border-top: 0;">
+      <div>
+        <div class="eyebrow">Межгрупповая конференция · Группа 1108</div>
+        <h1>Заболевания молочной железы</h1>
+        <p class="lecturer"><span>Преподаватель:</span> д.м.н., доцент Куртсеитов Нариман Энверович</p>
+        <p class="lead">
+          11 докладов от базовой анатомии и методов диагностики до онкологии, реконструктивной и эстетической маммопластики.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#program">Смотреть программу</a>
+          <a class="btn btn-secondary" href="#voting">Голосовать за лучший доклад</a>
+        </div>
+      </div>
+
+      <div class="sculpture-card">
+        <img
+          id="sculptureImg"
+          src="https://i.postimg.cc/5N4NV0gt/sculpture-veil.png"
+          alt="Мраморная скульптура под вуалью"
+        />
+      </div>
+    </section>
+
+    <section id="program">
+      <h2>Программа</h2>
+      <div class="program-list" id="programList"></div>
+
+      <div class="word-panel" id="codeword">
+        <div class="word-panel-top">
+          <div>
+            <h3>Соберите кодовое слово из 11 букв</h3>
+            <p>Вписывайте букву каждого выступления в соответствующую ячейку — слово соберётся автоматически.</p>
+          </div>
+          <div class="word-counter" id="wordCounter">0 / 11 букв</div>
+        </div>
+
+        <div class="slots-row" id="slotsRow"></div>
+
+        <div class="word-actions">
+          <button class="btn btn-primary" type="button" id="copyWordBtn">Скопировать слово</button>
+          <button class="btn btn-secondary" type="button" id="clearWordBtn">Очистить</button>
+          <span class="copy-status" id="copyStatus" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="voting">
+      <h2>Выберите лучший доклад</h2>
+      <div class="vote-shell">
+        <iframe
+          class="vote-frame"
+          src="https://docs.google.com/forms/d/e/1FAIpQLSfMg0-1gA5bxok34RdUqo-Eo_N2JtuSyAYbGwAm0iW_t3HTmg/viewform?embedded=true"
+          title="Голосование за лучший доклад"
+          loading="lazy"
+        >Загрузка формы…</iframe>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const talks = [
+      ["01", "Мякишева Ксения Андреевна", "Анатомия молочной железы"],
+      ["02", "Чертыкова Елизавета Сергеевна", "Физиология молочной железы"],
+      ["03", "Ивина Мария Максимовна", "Методы исследования молочной железы"],
+      ["04", "Саблашева Айкинэ Александровна", "Самообследование молочной железы"],
+      ["05", "Гацке Марина Александровна", "Острый мастит"],
+      ["06", "Потопальская София Владимировна", "Фиброзно-кистозная мастопатия"],
+      ["07", "Акобян Вануш Агабекович", "Рак молочной железы. Рак Педжета"],
+      ["08", "Боровская Алина Евгеньевна", "Заболевания молочной железы у мужчин"],
+      ["09", "Синельникова Диана Алексеевна", "Маммопластика (реконструктивная)"],
+      ["10", "Демидова Анжелика Дмитриевна", "Маммопластика (эстетическая)"],
+      ["11", "Холопова Анна Александровна", "Профилактика заболеваний молочной железы"]
+    ];
+
+    const STORAGE_KEY = "mammology_1108_codeword";
+    const programList = document.getElementById("programList");
+    const slotsRow = document.getElementById("slotsRow");
+    const wordCounter = document.getElementById("wordCounter");
+    const copyWordBtn = document.getElementById("copyWordBtn");
+    const clearWordBtn = document.getElementById("clearWordBtn");
+    const copyStatus = document.getElementById("copyStatus");
+
+    const inputs = [];
+    const pills = [];
+
+    let savedLetters = [];
+    try {
+      savedLetters = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    } catch {}
+
+    talks.forEach(([num, speaker, topic], idx) => {
+      const item = document.createElement("div");
+      item.className = "program-item";
+      item.innerHTML = `
+        <div class="num">${num}</div>
+        <div>
+          <div class="speaker">${speaker}</div>
+          <div class="topic">${topic}</div>
+        </div>
+      `;
+
+      const input = document.createElement("input");
+      input.type = "text";
+      input.maxLength = 1;
+      input.className = "letter-slot";
+      input.setAttribute("aria-label", `Буква для доклада ${num}`);
+      input.placeholder = "·";
+
+      const initialVal = (savedLetters[idx] || "").toString().slice(0, 1).toUpperCase();
+      if (initialVal) {
+        input.value = initialVal;
+        input.classList.add("filled");
+      }
+
+      input.addEventListener("input", () => {
+        input.value = input.value.replace(/[^А-Яа-яЁёA-Za-z]/g, "").slice(-1).toUpperCase();
+        input.classList.toggle("filled", Boolean(input.value));
+        if (input.value && inputs[idx + 1]) {
+          inputs[idx + 1].focus();
+        }
+        syncWord();
+      });
+
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !input.value && inputs[idx - 1]) {
+          inputs[idx - 1].focus();
+        }
+      });
+
+      item.appendChild(input);
+      programList.appendChild(item);
+      inputs.push(input);
+
+      const pill = document.createElement("div");
+      pill.className = "slot-pill";
+      pill.innerHTML = `<span>${num}</span><strong>${initialVal}</strong>`;
+      slotsRow.appendChild(pill);
+      pills.push(pill.querySelector("strong"));
+    });
+
+    function syncWord() {
+      let filled = 0;
+      const letters = inputs.map((inp, i) => {
+        const val = inp.value.toUpperCase();
+        pills[i].textContent = val;
+        if (val) filled += 1;
+        return val;
+      });
+      wordCounter.textContent = `${filled} / ${inputs.length} букв`;
+      copyStatus.textContent = "";
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(letters));
+      } catch {}
+    }
+
+    copyWordBtn.addEventListener("click", async () => {
+      const cleanWord = inputs.map((inp) => inp.value.toUpperCase()).join("");
+      const fallbackWord = inputs.map((inp) => inp.value.toUpperCase() || "_").join("");
+      try {
+        await navigator.clipboard.writeText(cleanWord || fallbackWord);
+        copyStatus.textContent = cleanWord ? `Скопировано: ${cleanWord}` : "Ячейки пока пустые";
+      } catch {
+        copyStatus.textContent = cleanWord ? `Слово: ${cleanWord}` : "Не удалось скопировать";
+      }
+    });
+
+    clearWordBtn.addEventListener("click", () => {
+      inputs.forEach((inp) => {
+        inp.value = "";
+        inp.classList.remove("filled");
+      });
+      syncWord();
+      inputs[0]?.focus();
+    });
+
+    syncWord();
+  </script>
+</body>
+</html>
